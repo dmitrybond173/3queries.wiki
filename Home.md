@@ -169,8 +169,8 @@ Example:
 Application configurarion file (AdoNetQuery.exe.config and AdoNetQuery_x86.exe.config) contains following useful sections:
 
 * <appSettings>
-** QueryText - you can specify default text of SQL query here.
-** ParametersText - you can specify default text of Parameters here.
+  * QueryText - you can specify default text of SQL query here.
+  * ParametersText - you can specify default text of Parameters here.
 * ConnectionStrings - you can specify here connection string templates which could be useful for you, all of them will be accessible via application menu -> Parameters -> Connection Strings. Format of items in this section is following: Menu item caption = {AdoNetProviderName} + ~ + {ConnectionString}.
 You can use $(...) parameters inside such connection strings, all used parameters will be added to list of parameters in UI automatically.
 * UsefulLinks - you can specify here useful web-links to display in application menu -> Help -> Useful Links
