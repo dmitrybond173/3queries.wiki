@@ -135,5 +135,77 @@ So, mandatory parts are only ColumnName and ColumnExpression, the ColumnType (wh
 
 Please note: the list of all supported operators for calculated columns could be found here: [microsoft documentation]: http://msdn.microsoft.com/en-us/library/system.data.datacolumn.expression.aspx.
 
+##Command Line Interface
 
+This tool could be used as command line utitility.
+Here is the list of supported command line parameters:
 
+```
+  -?  - print this message
+  -copyright, -eula  - print a license agreement
+  -cp, --conn-param={text}  - add specified line to connection parameters
+  -eev, --expand-env-vars[=1|0]  - set Expand Environment Variables flag
+  -exec, --execute  - execute current query with current ADO.NET parameters
+  -exit - exit application
+  -hc, --hold-connection  - switch hold-connection flag
+  -q, --query={SqlQuery}  - SQL query to execute
+  -qf, --query-file={filename}  - filename with SQL queries to execute
+  -ite, --ignore-to-end  - ignore all cmdline parameters after this parameter
+  -rcp, --reset-conn-params  - cleanup all connection parameters
+  -sn, --snippet={SnippetName}  - choose snippet with specified name
+  -snqry, --snippet-query={SnippetName}  - use query from snippet with specified name
+  -snprm, --snippet-params={SnippetName}  - use parameters from snippet with specified name
+  -sprm, --set-param={name,value}  - set value of specified parameter or add if parameter not found
+  -srx, --save-result-xml={filename}  - same query results into specified XML file
+  -src, --save-result-csv={filename}  - same query results into specified CSV file
+
+Example:
+  AdoNetQuery.exe -query=\"SELECT userid FROM usr ORDER BY userid\" -execute -save-result-csv=users-list.txt -exit
+  AdoNetQuery.exe -snippet=\"ListOfUsers\" -execute -save-result-csv=users-list.txt -exit
+```
+
+## App.Config File
+
+Application configurarion file (AdoNetQuery.exe.config and AdoNetQuery_x86.exe.config) contains following useful sections:
+* <appSettings>
+** QueryText - you can specify default text of SQL query here.
+** ParametersText - you can specify default text of Parameters here.
+* ConnectionStrings - you can specify here connection string templates which could be useful for you, all of them will be accessible via application menu -> Parameters -> Connection Strings.
+Format of items in this section is following: Menu item caption = {AdoNetProviderName} + ~ + {ConnectionString}.
+You can use $(...) parameters inside such connection strings, all used parameters will be added to list of parameters in UI automatically.
+* UsefulLinks - you can specify here useful web-links to display in application menu -> Help -> Useful Links
+Format of items in this section is following: Menu item caption = {URL}.
+
+## Snippets Manager
+
+*Snippets Manager* allows you to collect useful pieces of SQL queries and ADO.NET parameters in one place.
+
+Click menu -> Query -> Snippets Manager...
+
+Some important notes:
+* Snippets are stored in a AdoNetQuery.snippets file of XML format.
+Original file supposed to be in the same directory as AdoNetQuery exe files.
+But after first usage AdoNetQuery.snippets file will be copied into {CommonApplicationData} folder
+So, the path to this file will be like this: C:\ProgramData\AdoNetQuery\AdoNetQuery.snippets.
+AdoNetQuery.snippets file from directory with AdoNetQuery exe files will be automatically copied into {CommonApplicationData} folder when it detects a newer file timestamp for source snippets file. So, please be careful and make backups of your edited AdoNetQuery.snippets file in {CommonApplicationData} folder if you going to update application executables.
+* After you selected a snippet in Snippets Manager you can click "Apply" to insert selected snippet into AdoNetQuery. Or you can click "Apply only query" or "Apply only parameters" to insert only query or only parameters.
+* You can use snippets from cmdline interface. You can use a full name (like path) of a snippet in collection or you can use snippet name directly. In case when you using snippet name (without path in collection) it will try to find first matching snippet by specified name. For example - following 3 names are pointing to the same snippet in collection:
+"DB2 .NET"
+"Provider Examples/DB2 .NET"
+"Snippets/Provider Examples/DB2 .NET"
+That is because sample collection of snippets contains only one snippet which has "DB2 .NET" name.
+When you are using a full item path in snippets collection there is less chances to match wrong snippet if there could be a one with the same name.
+
+## Hints
+
+* Inside the application config file (AdoNetQuery.exe.config or AdoNetQuery_x86.exe.config) you could define useful urls (in the <UsefulLinks> section). They will be shown in the main menu of application: menu -> Help -> Usefull Links.
+* Also in the application config you could define a set of your "favourite" connection strings. See the <ConnectionStrings> section. They will be available in application main menu: menu -> Parameters -> Connection Strings.
+* Double-clicking a row in the ADO.NET Providers List inserting selected provider name as a value for the "AdoNetProviderName" parameter.
+* The Connection String Builder check-marks items which are currently defined in your Connection String parameter. When uncheck item in a list the Connection String Builder removes it from your Connection String parameter. When check item in a list it will add it.
+* When double-click an item in the menu -> Parameters -> Connection Strings -> {name} it will replace values for "AdoNetProviderName" and "ConnectionString" parameters.
+* By default log file is written into %TEMP% directory. You can change that in App.Config file.
+* You can use "--" (2 minus chars) as line comment in SQL (actually, "//" comments also works). But in current version you can comment only a whole line. * You cannot comment part of line in SQL. So, if you want to keep some statement in query but exclude it from execution you need put it at new line and start line with "--" to comment it out.
+* Expand Environment Variables flag defines if it should expand environment variables in parameters and in query. You can toggle this flag in UI, also from cmdline.
+* When snippets file installed into {CommonApplicationData} folder file permissions will be adjusted to enable FullControl access for Everyone user account.
+* You can use multiple -execute in cmdline, for one query or for different queries, the same works for other cmdline action-options. Example: `AdoNetQuery.exe -snippet="CleanupOrders" -execute -snippet="CleanupTrace" -execute -snippet="SetupTestCase" -execute  -exit`
+* All passwords, computer and database names in snippets were altered, so they do not match my real system. However, they are useful as an example.
