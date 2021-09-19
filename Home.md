@@ -39,7 +39,7 @@ SELECT DISTINCT tbname as TableName, name as ColumnName, coltype as ColumnType
    FOR READ ONLY WITH UR 
 ```
 
-```ini
+```
 AdoNetProviderName = IBM.Data.DB2
 ConnectionString = Provider=IBMDADB2.1; Location=vmW2k8x64:50000; Data Source=PT2010; User ID=alta; Password=P@zzw0rd;
 ```
@@ -80,3 +80,60 @@ Exactly these 2 parameters are defining what ADO.NET Provider to use and what AD
 It is a very useful feature. It allows you to see all supported parameters for Connection String and add them to your Connection String just in-place.
 
 Please click menu -> Parameters -> Connection String Builder... also you can press [F4] to activate it.
+
+## ADO.NET SQL Parameters
+
+Inside SQL query you could use references to ADO.NET SQL Parameters.
+
+But please keep in mind - different ADO.NET providers use different formats of SQL parameters.
+For example MS SQL supports named SQL parameters, so you can use SQL like this:
+
+```sql
+SELECT * FROM User WHERE name = @userName
+```
+
+For such SQL query you need to define a named ADO.NET SQL Parameter with name = "@userName".
+
+Some other ADO.NET providers do not support named SQL parameters, instead they do use a "?" (question mark) in a place where parameter value is expected.
+For example:
+```sql
+SELECT * FROM User WHERE name = ?
+```
+
+Anyway, on the "Parameters" tab you can describe set of ADO.NET SQL Parameters and then use them in SQL query.
+For example:
+
+```
+sql.prm.@userName = string:ADMIN
+sql.prm.@options = int32:4
+sql.prm.@accessLevel = int64:45789734897123
+```
+
+As you can see SQL parameter definition format is:
+`{"sql.prm."} + {SQL parameter name} + {"="} + {DbType of SQL parameter} + {":"} + {parameter value}`
+
+DbType of SQL parameter should be one of: AnsiString, Binary, Byte, Boolean, Currency, Date, DateTime, Decimal, Double, Guid, Int16, Int32, Int64, Object, SByte, Single, String, Time, UInt16, UInt32, UInt64, VarNumeric, AnsiStringFixedLength, StringFixedLength, Xml, DateTime2, DateTimeOffset. So, it is exactly the list of values defined in the System.Data.DbType enum data type.
+
+If SQL parameter name started with "#" and it is a valid number then application will create and use un-named SQL parameter (I mean the descendant of DbParameter class which has ParameterName property not initialized).
+
+## Adding *Calculated Columns* to DataTable
+
+You could add calculated columns to resultset retrieved from a data source.
+
+In particular, you could define *calculated columns* on "Parameters" tab.
+For example:
+
+```
+table.column.MyCalculatedColumn1(double) = UnitPrice * Qty * 0.97
+table.column.MyCalculatedColumn2(int) = max(ProjID)
+table.column.MyCalculatedColumn3 = min(RevFilename)
+```
+
+As you can see the definitions format is following:
+     table.column.ColumnName[ (ColumnType) ] = ColumnExpression
+So, mandatory parts are only ColumnName and ColumnExpression, the ColumnType (which is specified in a round brakets) is optional; by default ColumnType is string.
+
+Please note: the list of all supported operators for calculated columns could be found here: [microsoft documentation]: http://msdn.microsoft.com/en-us/library/system.data.datacolumn.expression.aspx.
+
+
+
