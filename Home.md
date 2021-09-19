@@ -1,4 +1,4 @@
-= ADO.NET Query =
+# ADO.NET Query
 
 * Introduction
 ** Example1
@@ -11,7 +11,7 @@
 * Snippets Manager
 * Hints
 
-== Introduction ==
+## Introduction
 It is a simple and freeware .NET application to execute queries over ADO.NET data sources.
 It is a quite useful tool in a .NET development practice. It allows to:
 
