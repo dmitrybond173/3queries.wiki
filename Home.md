@@ -343,16 +343,16 @@ Format of items in this section is following: Menu item caption = {URL}.
 Click menu -> Query -> Snippets Manager...
 
 Some important notes:
-Snippets are stored in a WmiQuery.snippets file of XML format.
+* Snippets are stored in a WmiQuery.snippets file of XML format.
 Original file supposed to be in the same directory as WmiQuery exe files.
 But after first usage WmiQuery.snippets file will be copied into {CommonApplicationData} folder
 So, the path to this file will be like this: C:\ProgramData\WmiQuery\WmiQuery.snippets.
 WmiQuery.snippets file from directory with WmiQuery exe files will be automatically copied into {CommonApplicationData} folder when it detects a newer file timestamp for source snippets file. So, please be careful and make backups of your edited WmiQuery.snippets file in {CommonApplicationData} folder if you going to update application executables.
-After you selected a snippet in Snippets Manager you can click "Apply" to insert selected snippet into WmiQuery. Or you can click "Apply only query" or "Apply only parameters" to insert only query or only parameters.
-You can use snippets from cmdline interface. You can use a full name (like path) of a snippet in collection or you can use snippet name directly. In case when you using snippet name (without path in collection) it will try to find first matching snippet by specified name. For example - following 3 names are pointing to the same snippet in collection:
-"List of processes"
-"Processes/List of processes"
-"Snippets/Processes/List of processes"
+* After you selected a snippet in Snippets Manager you can click "Apply" to insert selected snippet into WmiQuery. Or you can click "Apply only query" or "Apply only parameters" to insert only query or only parameters.
+* You can use snippets from cmdline interface. You can use a full name (like path) of a snippet in collection or you can use snippet name directly. In case when you using snippet name (without path in collection) it will try to find first matching snippet by specified name. For example - following 3 names are pointing to the same snippet in collection:
+  * "List of processes"
+  * "Processes/List of processes"
+  * "Snippets/Processes/List of processes"
 That is because sample collection of snippets contains only one snippet which has "List of processes" name.
 When you are using a full item path in snippets collection there is less chances to match wrong snippet if there could be a one with the same name.
 
