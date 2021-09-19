@@ -34,6 +34,5 @@ Query:
 
 `SELECT DISTINCT tbname as TableName, name as ColumnName, coltype as ColumnType
   FROM sysibm.syscolumns 
-
  ORDER BY 1, 2
    FOR READ ONLY WITH UR `
