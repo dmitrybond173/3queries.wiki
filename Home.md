@@ -32,7 +32,9 @@ If you want to execute an SQL query loading list of tables and columns in DB2 da
 
 Query:
 
-`SELECT DISTINCT tbname as TableName, name as ColumnName, coltype as ColumnType
+```sql
+SELECT DISTINCT tbname as TableName, name as ColumnName, coltype as ColumnType
   FROM sysibm.syscolumns 
  ORDER BY 1, 2
-   FOR READ ONLY WITH UR `
+   FOR READ ONLY WITH UR 
+```
