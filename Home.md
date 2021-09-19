@@ -38,3 +38,45 @@ SELECT DISTINCT tbname as TableName, name as ColumnName, coltype as ColumnType
  ORDER BY 1, 2
    FOR READ ONLY WITH UR 
 ```
+
+```ini
+AdoNetProviderName = IBM.Data.DB2
+ConnectionString = Provider=IBMDADB2.1; Location=vmW2k8x64:50000; Data Source=PT2010; User ID=alta; Password=P@zzw0rd;
+```
+
+In this connection string you can see following names of computer environment objects:
+* vmW2k8x64 - name of computer where DB2 instance is running
+* PT2010 - name of DB2 database to connect
+* alta - name of DB2 database user
+* P@zzw0rd - password for specified DB2 database user
+
+## AdoNetProviderName and ConnectionString
+
+The *AdoNetProviderName* and *ConnectionString* parameters defines what *ADO.NET Provider* to use and what *ADO.NET data source* to connect.
+
+But it could be configured in a bit more convenient way using substitution parameters.
+Identifiers enclosed with "$(", ")" will be replaced with a value of appropriate parameter.
+For example text pattern "$(DbServer)" will be replaced with the value of "DbServer" parameter.
+
+So, the same connection parameters could be defined like this:
+
+```
+AdoNetProviderName = IBM.Data.DB2
+ConnectionString = Provider=IBMDADB2.1; Location=$(DbServer):50000; Data Source=$(DbName); User ID=$(DbUser); Password=$(DbPassword);
+
+DbServer = vmW2k8x64
+DbName = PT2010
+DbUser = alta
+DbPassword = P@zzw0rd
+```
+
+With such approach you could easyly replace *ADO.NET Provider* name and *Connection String* without re-typing all connection-specific constants in connection string.
+
+**Note:** Only 2 parameter names are reserved for special purposes - "AdoNetProviderName" and "ConnectionString".
+Exactly these 2 parameters are defining what ADO.NET Provider to use and what ADO.NET data source to connect.
+
+## Connection String Builder
+
+It is a very useful feature. It allows you to see all supported parameters for Connection String and add them to your Connection String just in-place.
+
+Please click menu -> Parameters -> Connection String Builder... also you can press [F4] to activate it.
