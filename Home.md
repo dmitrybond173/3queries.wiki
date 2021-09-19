@@ -267,6 +267,7 @@ Computer = build-n-dev
 scope.name = \\$(computer)\root\cimv2
 scope.username = $(computer)\build
 scope.password = myPassworD971
+```
 
 Identifiers enclosed with "$(", ")" will be replaced with a value of appropriate parameter. So, the text pattern "$(computer)" will be replaced with the value of "Computer" parameter (in this example - with the "build-n-dev").
 You can define parameters with any names and any values. For example, exactly the same parameters set as shown above on this page could be also defined as:
