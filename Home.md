@@ -1,7 +1,7 @@
 # ADO.NET Query
 
 * Introduction
- * Example1
+..* Example1
 * AdoNetProviderName and ConnectionString
 * Connection String Builder
 * ADO.NET SQL Parameters
